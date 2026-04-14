@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andreas Attarwala | Brand Name Exploration</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,200;9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0E0C0B;--cream:#F4F0EA;--warm:#FAF8F4;--amber:#A8620A;
+  --amber-light:#E8D5B0;--amber-pale:#F5EDD8;--chalk:#C8C4BC;
+  --chalk-soft:#E2DDD6;--muted:#7A6E65;--faint:#B8AFA6;
+  --border:rgba(14,12,11,0.1);--border-soft:rgba(14,12,11,0.06);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.1rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(244,240,234,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-soft)}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:400;letter-spacing:.1em;color:var(--muted)}
+.nav-right{display:flex;align-items:center;gap:2rem}
+.nav-meta{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.nav-dots{display:flex;gap:7px;align-items:center}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--chalk);cursor:pointer;transition:all .3s;border:none;padding:0;outline:none}
+.nav-dot.active{background:var(--amber);transform:scale(1.5)}
+.nav-dot:hover{background:var(--amber-light)}
+
+/* SECTIONS */
+.section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 3rem 5rem;position:relative}
+.section-inner{max-width:1200px;margin:0 auto;width:100%}
+
+/* REVEALS */
+.reveal{opacity:0;transform:translateY(32px)}
+.d1{--di:.1s}.d2{--di:.2s}.d3{--di:.3s}.d4{--di:.4s}.d5{--di:.5s}.d6{--di:.6s}.d7{--di:.7s}
+
+/* ─── SECTION 1: HERO ─── */
+#s1{background:var(--ink);overflow:hidden}
+.s1-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.hero-eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:1.4rem}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,7.5vw,100px);font-weight:300;line-height:1.0;color:var(--cream);margin-bottom:.5rem;letter-spacing:-.01em}
+.hero-name em{font-style:italic;color:var(--amber-light)}
+.hero-sub{font-size:14px;color:var(--faint);letter-spacing:.03em;margin-bottom:2.5rem;line-height:1.6}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.hero-cta span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.cta-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--amber),transparent);animation:lnpulse 2s ease infinite}
+@keyframes lnpulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+.inf-wrap{}
+.inf-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem}
+.inf-table{width:100%;border-collapse:collapse;background:rgba(14,12,11,.3)}
+.inf-table tr{border-bottom:1px solid rgba(200,196,188,.08);transition:background .2s}
+.inf-table tr:hover{background:rgba(168,98,10,.1)}
+.inf-table td{padding:.6rem .9rem;vertical-align:top;font-size:11.5px;line-height:1.55}
+.inf-table td:first-child{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);width:150px;border-right:1px solid rgba(200,196,188,.08);white-space:nowrap}
+.inf-table td:last-child{color:var(--faint)}
+.itag{display:inline-block;font-size:10px;padding:1px 8px;border-radius:20px;background:rgba(168,98,10,.18);color:var(--amber-light);margin:1px 2px 1px 0}
+
+/* ─── SECTION 2: PROGRESS ─── */
+#s2{background:var(--warm)}
+.s2-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.sec-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:.9rem;display:flex;align-items:center;gap:10px}
+.sec-eyebrow::after{content:'';flex:0 0 36px;height:1px;background:var(--amber)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,50px);font-weight:300;color:var(--ink);margin-bottom:2rem;line-height:1.12}
+.stats-row{display:flex;gap:2.5rem;margin-bottom:3.5rem}
+.stat{text-align:center}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:300;color:var(--ink);line-height:1}
+.stat-l{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.timeline{display:flex;flex-direction:column}
+.tl-item{display:flex;gap:1.25rem;padding:.85rem 0;border-bottom:1px solid var(--border-soft);cursor:default;border-radius:3px;transition:all .2s}
+.tl-item:hover{background:var(--amber-pale);padding-left:.7rem;padding-right:.7rem;margin:0 -.7rem}
+.tl-n{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--amber-light);min-width:26px;line-height:1.25;padding-top:3px}
+.tl-item.done .tl-n{color:var(--amber)}
+.tl-t{font-size:13px;color:var(--muted);line-height:1.6;padding-top:3px}
+.tl-item.done .tl-t{color:#3D3530}
+
+/* ─── SECTION 3: COMPETITORS ─── */
+#s3{background:var(--ink);padding:6rem 3rem 5rem}
+.comp-intro{font-size:13.5px;color:var(--faint);max-width:560px;margin-bottom:2.5rem;line-height:1.75}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:rgba(200,196,188,.09)}
+.comp-card{background:rgba(20,16,13,.65);padding:1.4rem 1.5rem;transition:all .25s;text-decoration:none;display:block;position:relative;overflow:hidden}
+.comp-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.comp-card:hover{background:rgba(168,98,10,.13)}
+.comp-card:hover::before{transform:scaleX(1)}
+.comp-card:hover .c-arrow{opacity:1;transform:none}
+.c-name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:var(--cream);margin-bottom:.25rem}
+.c-insp{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.65rem}
+.c-meaning{font-size:12px;color:var(--faint);line-height:1.6;margin-bottom:.4rem}
+.c-why{font-size:11.5px;color:rgba(200,196,188,.55);line-height:1.55}
+.c-strategy{font-size:10.5px;color:var(--amber);font-style:italic;margin-top:.5rem}
+.c-arrow{position:absolute;top:1.3rem;right:1.3rem;font-size:13px;color:var(--amber);opacity:0;transform:translate(-4px,4px);transition:all .3s}
+
+/* ─── SECTION 4: NAMES ─── */
+#s4{padding:0;min-height:100vh;background:var(--cream)}
+.names-wrap{position:relative;min-height:100vh}
+.nslide{position:absolute;inset:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5.5rem 3rem 4rem;opacity:0;pointer-events:none}
+.nslide.active{opacity:1;pointer-events:all;position:relative}
+.nbg{position:absolute;font-family:'Cormorant Garamond',serif;font-size:clamp(200px,26vw,400px);font-weight:300;color:rgba(168,98,10,.04);line-height:1;top:50%;left:50%;transform:translate(-50%,-52%);pointer-events:none;white-space:nowrap;user-select:none;letter-spacing:-.01em}
+.ncard{width:100%;max-width:1100px;display:grid;grid-template-columns:1fr 1.45fr;gap:5rem;align-items:start;position:relative;z-index:1}
+.nleft{}
+.nnum{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:.9rem}
+.nword{font-family:'Cormorant Garamond',serif;font-size:clamp(60px,9.5vw,124px);font-weight:300;line-height:.93;margin-bottom:.65rem;letter-spacing:-.015em}
+.npron{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--muted);margin-bottom:1.75rem}
+.nrating{display:flex;align-items:center;gap:9px;margin-bottom:2.5rem}
+.nrlabel{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.nrstars{display:flex;gap:4px}
+.nrstar{width:12px;height:12px;border-radius:50%;background:var(--chalk-soft)}
+.nrstar.on{background:var(--amber)}
+.nnav{display:flex;gap:10px;margin-top:.5rem;flex-wrap:wrap}
+.nbtn{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:10px 22px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .22s;font-family:'DM Sans',sans-serif;font-weight:300}
+.nbtn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.nbtn.pri{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.nbtn.pri:hover{background:var(--amber);border-color:var(--amber)}
+.nright{}
+.nsec{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border-soft)}
+.nsec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.nslabel{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:.55rem}
+.nscont{font-size:13px;color:var(--muted);line-height:1.72}
+.nscont ul{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.nscont ul li{padding-left:.9rem;position:relative}
+.nscont ul li::before{content:'';position:absolute;left:0;top:.55em;width:3px;height:3px;border-radius:50%;background:var(--amber)}
+
+/* dark slide overrides */
+.dark-slide .nword,.dark-slide .nnum,.dark-slide .npron{color:var(--cream)}
+.dark-slide .nnum,.dark-slide .npron{color:var(--faint)}
+.dark-slide .nrlabel{color:var(--faint)}
+.dark-slide .nscont{color:var(--faint)}
+.dark-slide .nsec{border-color:rgba(200,196,188,.09)}
+.dark-slide .nbg{color:rgba(168,98,10,.055)}
+.dark-slide .nbtn{color:rgba(200,196,188,.5);border-color:rgba(200,196,188,.18)}
+.dark-slide .nbtn:hover,.dark-slide .nbtn.pri{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.dark-slide .nrstar{background:rgba(200,196,188,.2)}
+.dark-slide .nrstar.on{background:var(--amber);box-shadow:0 0 0 2px rgba(168,98,10,.35)}
+
+/* progress + counter */
+.nprogress{position:fixed;bottom:0;left:0;right:0;z-index:400;height:2px;background:var(--chalk-soft)}
+.nprogressbar{height:100%;background:var(--amber);transition:width .55s cubic-bezier(.16,1,.3,1)}
+.ncount{position:fixed;bottom:1.75rem;right:3rem;z-index:400;font-size:10.5px;letter-spacing:.1em;color:var(--faint)}
+
+/* ─── SECTION 5: REJECTED ─── */
+#s5{background:var(--ink);padding:6rem 3rem 5rem}
+.rtable{width:100%;border-collapse:collapse;margin-top:1.75rem}
+.rtable th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);padding:.7rem .9rem;border-bottom:2px solid rgba(168,98,10,.3);text-align:left;font-weight:400}
+.rtable td{padding:.75rem .9rem;border-bottom:1px solid rgba(200,196,188,.07);font-size:12px;color:var(--faint);vertical-align:top;line-height:1.55}
+.rtable tr:hover td{background:rgba(168,98,10,.09);transition:background .2s}
+.rtable td:nth-child(2){font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--cream);font-weight:400}
+.rstar-row{display:flex;gap:3px}
+.rstar{width:9px;height:9px;border-radius:50%;background:rgba(200,196,188,.15)}
+.rstar.on{background:var(--amber)}
+
+/* FOOTER */
+footer{background:var(--ink);padding:2.25rem 3rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(200,196,188,.08)}
+.fbrand{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;color:var(--faint)}
+.fmeta{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(200,196,188,.3)}
+
+/* HERO BULLETS */
+.hero-bullets{display:flex;flex-wrap:wrap;gap:.5rem 0;align-items:center;justify-content:center;margin-bottom:1.75rem}
+.hbullet{font-size:13px;letter-spacing:.06em;color:var(--amber-light);font-weight:300}
+.hbullet-sep{font-size:13px;color:rgba(200,196,188,.3);margin:0 .75rem}
+.hero-presented{font-size:12px;letter-spacing:.08em;color:var(--faint)}
+.hero-presented strong{color:var(--amber-light);font-weight:400;letter-spacing:.04em}
+
+/* CURTAIN */
+.curtain{position:fixed;inset:0;background:var(--ink);z-index:9000;pointer-events:none;transform-origin:top}
+
+/* NAME SLIDE GSAP UPGRADE */
+.nslide{transition:none}
+
+/* RESPONSIVE */
+@media(max-width:880px){
+  nav{padding:1rem 1.5rem}.nav-dots{display:none}
+  .section{padding:5rem 1.5rem 3rem}
+  .s1-grid,.s2-grid,.ncard{grid-template-columns:1fr;gap:2.5rem}
+  .hero-name{font-size:clamp(44px,12vw,72px)}
+  .nword{font-size:clamp(52px,13vw,88px)}
+  footer{flex-direction:column;gap:.75rem;text-align:center}
+  .stats-row{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="curtain" id="curtain"></div>
+
+<nav>
+  <div class="nav-brand">Andreas Attarwala</div>
+  <div class="nav-right">
+    <div class="nav-dots" id="navDots"></div>
+    <div class="nav-meta">Confidential &middot; TQi &middot; Apr 2026</div>
+  </div>
+</nav>
+
+<!-- ═══ S1: HERO LANDING ════════════════════════════════════════════════════════ -->
+<section class="section" id="s1" style="min-height:100vh;justify-content:center;align-items:center;display:flex">
+  <div class="section-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:80vh">
+    <div class="hero-eyebrow reveal" style="margin-bottom:1.6rem">Brand Name Exploration</div>
+    <h1 class="hero-name reveal d1" style="font-size:clamp(64px,10vw,130px);margin-bottom:2rem;line-height:.96">Andreas<br><em>Attarwala</em></h1>
+
+    <div class="hero-bullets reveal d2">
+      <span class="hbullet">Fourth Generation Perfumer</span>
+      <span class="hbullet-sep">&middot;</span>
+      <span class="hbullet">Experimental</span>
+      <span class="hbullet-sep">&middot;</span>
+      <span class="hbullet">Eccentric</span>
+      <span class="hbullet-sep">&middot;</span>
+      <span class="hbullet">Passionate</span>
+      <span class="hbullet-sep">&middot;</span>
+      <span class="hbullet">Indo-German Roots</span>
+    </div>
+
+    <div class="hero-presented reveal d3">Presented by <strong>The Quirky i</strong></div>
+
+    <a class="hero-cta reveal d4" style="margin-top:3rem;justify-content:center" onclick="document.getElementById('s1b').scrollIntoView({behavior:'smooth'})">
+      <div class="cta-line"></div>
+      <span>Brief &amp; inferences</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ S1b: BRIEF & INFERENCES ════════════════════════════════════════════════ -->
+<section class="section" id="s1b" style="background:var(--ink)">
+  <div class="section-inner">
+    <div class="sec-eyebrow reveal" style="color:var(--amber)">Project Brief</div>
+    <h2 class="sec-title reveal d1" style="color:var(--cream);margin-bottom:2rem">Brief &amp; questionnaire<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300">inferences</em></h2>
+    <div class="reveal d2">
+      <table class="inf-table">
+        <tr><td>Name feel</td><td><span class="itag">Premium &amp; refined</span> <span class="itag">Artistic &amp; niche</span> <span class="itag">Experimental</span></td></tr>
+        <tr><td>Reflects</td><td><span class="itag">Heritage &amp; legacy</span> <span class="itag">Craft</span> <span class="itag">Concept / idea</span></td></tr>
+        <tr><td>Format</td><td><span class="itag">One word preferred</span> <span class="itag">Founder name + tagline</span></td></tr>
+        <tr><td>Tone</td><td><span class="itag">Minimal &amp; clean</span> <span class="itag">Slightly mysterious</span></td></tr>
+        <tr><td>Culture</td><td><span class="itag">Slight Indian / German touch</span> <span class="itag">Fully global</span></td></tr>
+        <tr><td>Scent link</td><td><span class="itag">Slightly connected, not obvious</span> <span class="itag">Completely abstract</span></td></tr>
+        <tr><td>Boldness</td><td><span class="itag">Very bold</span></td></tr>
+        <tr><td>Pronunciation</td><td><span class="itag">Easy globally</span></td></tr>
+        <tr><td>Feeling</td><td><span class="itag">Curious &amp; different</span> <span class="itag">Bold &amp; expressive</span></td></tr>
+        <tr><td>Avoid</td><td><span class="itag">Loud / flashy luxury words</span> <span class="itag">Literal fragrance names</span></td></tr>
+        <tr><td>Brand feel</td><td><span class="itag">Artistic &amp; niche</span> <span class="itag">Modern &amp; experimental</span></td></tr>
+        <tr><td>Timeless?</td><td><span class="itag">Mix of timeless and contemporary</span></td></tr>
+        <tr><td>Audience</td><td><span class="itag">Niche fragrance lovers</span> <span class="itag">Creative / design</span> <span class="itag">Culturally curious</span></td></tr>
+        <tr><td>Domain</td><td><span class="itag">.com only</span></td></tr>
+        <tr><td>Extension</td><td><span class="itag">Candles</span> <span class="itag">Clothing</span> <span class="itag">Shoes</span></td></tr>
+        <tr><td>Personal words</td><td><span class="itag">Z-names liked</span> <span class="itag">Veilchen</span> <span class="itag">Fitrat</span> <span class="itag">German-Indian contrast</span></td></tr>
+        <tr><td>References</td><td><span class="itag">Byredo</span> <span class="itag">Maison Francis Kurkdjian</span> <span class="itag">Nasomatto</span> <span class="itag">D.S. &amp; Durga</span> <span class="itag">Imaginary Authors</span></td></tr>
+        <tr><td>Avoid sounds like</td><td><span class="itag">Bombay Perfumery</span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S2: PROGRESS ══════════════════════════════════════════════════════════ -->
+<section class="section" id="s2">
+  <div class="section-inner">
+    <div class="stats-row reveal">
+      <div class="stat"><div class="stat-n">31</div><div class="stat-l">Competitors analysed</div></div>
+      <div class="stat"><div class="stat-n">65+</div><div class="stat-l">Names researched</div></div>
+      <div class="stat"><div class="stat-n">100+</div><div class="stat-l">Names ideated</div></div>
+      <div class="stat"><div class="stat-n">8</div><div class="stat-l">Final shortlist</div></div>
+    </div>
+    <div class="s2-grid">
+      <div>
+        <div class="sec-eyebrow reveal">Progress so far</div>
+        <h2 class="sec-title reveal d1">What we<br>have done</h2>
+        <div class="timeline">
+          <div class="tl-item done reveal d1"><div class="tl-n">01</div><div class="tl-t">Identified 31 competitors and conducted a thorough competitor analysis which will help with the branding process.</div></div>
+          <div class="tl-item done reveal d2"><div class="tl-n">02</div><div class="tl-t">Identified 65+ brand names, researched about their meaning and story, shortlisted 14 to draw naming inspiration.</div></div>
+          <div class="tl-item done reveal d3"><div class="tl-n">03</div><div class="tl-t">Ideated 100+ brand names for Andreas Attarwala's brand, shortlisted 8 names with reasoning and recommendations. Attached 10 other names that we rejected.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-eyebrow reveal">Next steps</div>
+        <h2 class="sec-title reveal d1">What comes<br>after today</h2>
+        <div class="timeline">
+          <div class="tl-item reveal d1"><div class="tl-n">01</div><div class="tl-t">Finalising the brand name.</div></div>
+          <div class="tl-item reveal d2"><div class="tl-n">02</div><div class="tl-t">Logo questionnaire to be prepared and sent.</div></div>
+          <div class="tl-item reveal d3"><div class="tl-n">03</div><div class="tl-t">Logo references to be sent.</div></div>
+          <div class="tl-item reveal d4"><div class="tl-n">04</div><div class="tl-t">Logo explorations.</div></div>
+          <div class="tl-item reveal d5"><div class="tl-n">05</div><div class="tl-t">Final logo options.</div></div>
+          <div class="tl-item reveal"><div class="tl-n">06</div><div class="tl-t">Finalise logo from client's selection.</div></div>
+          <div class="tl-item reveal"><div class="tl-n">07</div><div class="tl-t">Competitor Analysis to be studied, inferences drawn, new brand mapped across parameters.</div></div>
+          <div class="tl-item reveal"><div class="tl-n">08</div><div class="tl-t">Brand foundations, positioning, voice explored.</div></div>
+          <div class="tl-item reveal"><div class="tl-n">09</div><div class="tl-t">Brand finalised with client.</div></div>
+          <div class="tl-item reveal"><div class="tl-n">10</div><div class="tl-t">Visual branding elements explored, designed and finalised.</div></div>
+          <div class="tl-item reveal"><div class="tl-n">11</div><div class="tl-t">Complete brand book submission.</div></div>
+          <div class="tl-item reveal"><div class="tl-n">12</div><div class="tl-t">Brand Launch and Marketing Strategy and Planning can be commenced.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S3: COMPETITORS ═══════════════════════════════════════════════════════ -->
+<section class="section" id="s3">
+  <div class="section-inner">
+    <div class="sec-eyebrow reveal" style="color:var(--amber)">Naming Research</div>
+    <h2 class="sec-title reveal d1" style="color:var(--cream)">Competitor names<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300">we drew inspiration from</em></h2>
+    <p class="comp-intro reveal d2">11 niche fragrance brands shortlisted from 31 competitors studied. Each chosen for the naming strategy it represents. Click any card to visit the brand.</p>
+    <div class="comp-grid reveal d3">
+
+      <a class="comp-card" href="https://www.byredo.com" target="_blank">
+        <div class="c-name">Byredo</div>
+        <div class="c-insp">Founder's ideology</div>
+        <div class="c-meaning">Derived from "Redolence" (memory + smell). Founder wanted something abstract but rooted in emotion, not product.</div>
+        <div class="c-why">Abstract + sophisticated and feels premium globally.</div>
+        <div class="c-strategy">Minimalism + cultural storytelling</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://www.lelabofragrances.com" target="_blank">
+        <div class="c-name">Le Labo</div>
+        <div class="c-insp">Brand USP / Process</div>
+        <div class="c-meaning">Positioned as a lab/process-driven fragrance house rather than a fashion luxury brand.</div>
+        <div class="c-why">Functional yet conceptual, authentic and craft-led.</div>
+        <div class="c-strategy">Process-first branding + experiential retail</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://www.diptyqueparis.com" target="_blank">
+        <div class="c-name">Diptyque</div>
+        <div class="c-insp">Founder's background</div>
+        <div class="c-meaning">Inspired by "diptych" (art form), reflecting founders' artistic background and storytelling approach.</div>
+        <div class="c-why">Cultural and artistic, non-commercial feel.</div>
+        <div class="c-strategy">Design + narrative-led identity</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://www.aesop.com" target="_blank">
+        <div class="c-name">Aesop</div>
+        <div class="c-insp">Founder's ideology</div>
+        <div class="c-meaning">Named after Aesop, the storyteller. Reflects philosophy, depth, and narrative.</div>
+        <div class="c-why">Intellectual and cultural. Stands apart from beauty brands.</div>
+        <div class="c-strategy">Philosophy-led branding + minimal design</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://embarouge.in" target="_blank">
+        <div class="c-name">Embarouge</div>
+        <div class="c-insp">Linguistic / Homonymic reference</div>
+        <div class="c-meaning">Leverages French linguistic cues ("rouge") to signal luxury, elegance, and a European perfume aesthetic.</div>
+        <div class="c-why">Feels sophisticated and premium due to familiar luxury language associations.</div>
+        <div class="c-strategy">Perception-led branding using European influence</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://www.maisoncrivelli.com" target="_blank">
+        <div class="c-name">Maison Crivelli</div>
+        <div class="c-insp">Founder's background</div>
+        <div class="c-meaning">"Maison" denotes a French luxury house, while "Crivelli" is the founder's surname, anchoring it in personal authorship.</div>
+        <div class="c-why">Blends heritage luxury cues with individuality. Instantly premium yet human.</div>
+        <div class="c-strategy">Experiential perfumery around vivid sensory memory</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://www.bdkparfums.com" target="_blank">
+        <div class="c-name">BDK Parfums</div>
+        <div class="c-insp">Founder's background</div>
+        <div class="c-meaning">Derived from founder David Benedek's initials.</div>
+        <div class="c-why">Minimal, insider-coded, and exclusive. Feels like a brand you discover.</div>
+        <div class="c-strategy">Parisian lifestyle niche. Artistic storytelling meets wearability</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://www.ormondejayne.com" target="_blank">
+        <div class="c-name">Ormonde Jayne</div>
+        <div class="c-insp">Founder's background</div>
+        <div class="c-meaning">Named after Ormonde Terrace (first boutique) and the founder's middle name "Jayne."</div>
+        <div class="c-why">Sounds aristocratic and timeless. Strong British luxury tone.</div>
+        <div class="c-strategy">Quiet luxury. Ingredient-led, elegant and understated</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://www.ex-nihilo-paris.com" target="_blank">
+        <div class="c-name">Ex Nihilo</div>
+        <div class="c-insp">Linguistic reference / Founder's ideology</div>
+        <div class="c-meaning">Latin for "out of nothing."</div>
+        <div class="c-why">Philosophical and distinctive. Signals creativity and modernity.</div>
+        <div class="c-strategy">Customization-led luxury. Personalization and innovation</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://www.atelierdesors.com" target="_blank">
+        <div class="c-name">Atelier des Ors</div>
+        <div class="c-insp">Brand USP / Process</div>
+        <div class="c-meaning">French for "workshop of gold."</div>
+        <div class="c-why">Luxury is built into the name. Sensory richness and craftsmanship.</div>
+        <div class="c-strategy">Visual opulence. Gold flakes, premium gifting, high aesthetic value</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+      <a class="comp-card" href="https://fernwehcollective.com" target="_blank">
+        <div class="c-name">Fernweh</div>
+        <div class="c-insp">Linguistic reference</div>
+        <div class="c-meaning">German word meaning longing for distant places and travel.</div>
+        <div class="c-why">Emotion-led and unique.</div>
+        <div class="c-strategy">Feeling-driven branding</div>
+        <div class="c-arrow">&#8599;</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S4: FINAL NAMES ═══════════════════════════════════════════════════════ -->
+<section id="s4">
+  <div class="names-wrap" id="nwrap">
+
+    <!-- INTRO -->
+    <div class="nslide active" id="nintro" style="background:var(--ink)">
+      <div style="text-align:center;max-width:580px;position:relative;z-index:1">
+        <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:1.5rem" class="reveal">Final Selection</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7vw,84px);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:1.25rem" class="reveal d1">8 names.<br><em style="font-style:italic">One will become<br>the brand.</em></div>
+        <div style="font-size:13px;color:var(--faint);margin-bottom:3rem;line-height:1.75" class="reveal d2">Each name has been researched, cross-referenced, and rated. Navigate one at a time.</div>
+        <button class="nbtn pri reveal d3" onclick="showN(0)" style="font-size:11px;padding:12px 32px">Begin &rarr;</button>
+      </div>
+    </div>
+
+    <!-- N1: ERFARA -->
+    <div class="nslide" data-i="0" style="background:var(--warm)">
+      <div class="nbg">Erfara</div>
+      <div class="ncard">
+        <div class="nleft">
+          <div class="nnum">01 / 08</div>
+          <div class="nword" style="color:var(--ink)">Erfara</div>
+          <div class="npron">Er-fah-rah</div>
+          <div class="nrating"><span class="nrlabel">TQi Rating</span><div class="nrstars"><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar"></div></div></div>
+          <div class="nnav">
+            <button class="nbtn" onclick="showIntro()">&#8592; Back</button>
+            <button class="nbtn pri" onclick="showN(1)">Zerfara &rarr;</button>
+          </div>
+        </div>
+        <div class="nright">
+          <div class="nsec"><div class="nslabel">Naming concepts considered</div><div class="nscont"><ul><li>Heritage &amp; Legacy</li><li>Sensory Experience &amp; Emotion</li><li>Linguistic Referencing</li><li>Cross-cultural Identity</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Words taken inspiration from</div><div class="nscont"><ul><li>Erfahren (German): to experience, to learn, to discover. The root "er" signals a journey of becoming.</li><li>Farah (Arabic): joy, happiness, delight. One of the most emotionally resonant words in the Arabic fragrance world.</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Why it works</div><div class="nscont"><ul><li>Erfahren tells the story of a brand that has been learning, refining, discovering across generations, without stating it.</li><li>The Arabic Farah fits well with German grammatics, bridging two cultures with deep relationships to craft and beauty.</li><li>For the attar world, Farah is emotionally native. Joy and fragrance are inseparable in Arabic culture.</li><li>Both words together: the experience of joy. A scent not merely worn but encountered, felt, remembered.</li><li>Flows effortlessly on the tongue. Three syllables, no hard stops. It exhales like a scent does.</li><li>Feels warm without being decorative. It has weight and meaning beneath the softness.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- N2: ZERFARA -->
+    <div class="nslide" data-i="1" style="background:var(--cream)">
+      <div class="nbg">Zerfara</div>
+      <div class="ncard">
+        <div class="nleft">
+          <div class="nnum">02 / 08</div>
+          <div class="nword" style="color:var(--ink)">Zerfara</div>
+          <div class="npron">Z-er-fah-rah</div>
+          <div class="nrating"><span class="nrlabel">TQi Rating</span><div class="nrstars"><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar"></div></div></div>
+          <div class="nnav"><button class="nbtn" onclick="showN(0)">&#8592; Erfara</button><button class="nbtn pri" onclick="showN(2)">Elfe &rarr;</button></div>
+        </div>
+        <div class="nright">
+          <div class="nsec"><div class="nslabel">Naming concepts considered</div><div class="nscont"><ul><li>Transformation &amp; Dissolution</li><li>Sensory Experience &amp; Emotion</li><li>Linguistic Referencing</li><li>The Alchemy of Perfumery</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Words taken inspiration from</div><div class="nscont"><ul><li>Zara / Zahrah (Arabic): blooming flower, radiance, princess.</li><li>Farah (Arabic): joy, happiness, delight. One of the most emotionally resonant words in the Arabic fragrance world.</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Why it works</div><div class="nscont"><ul><li>The name means dissolution, diffusion, sillage. It is the science of how scent actually travels.</li><li>Carries an alchemical undertone. The perfumer as someone who dissolves and recombines, generation after generation.</li><li>Where Erfara is about discovering joy, Zerfara is about joy becoming airborne. Subtler, more poetic.</li><li>Slightly more mysterious and abstract than Erfara, which could make it the stronger choice.</li><li>Both words together: the diffusing of joy. Joy that spreads and disperses into the air, which is precisely what a great fragrance does.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- N3: ELFE -->
+    <div class="nslide dark-slide" data-i="2" style="background:var(--ink)">
+      <div class="nbg">Elfe</div>
+      <div class="ncard">
+        <div class="nleft">
+          <div class="nnum">03 / 08</div>
+          <div class="nword">Elfe</div>
+          <div class="npron">Elf-uh</div>
+          <div class="nrating"><span class="nrlabel">TQi Rating</span><div class="nrstars"><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar"></div></div></div>
+          <div class="nnav"><button class="nbtn" onclick="showN(1)">&#8592; Zerfara</button><button class="nbtn pri" onclick="showN(3)">Erlume &rarr;</button></div>
+        </div>
+        <div class="nright">
+          <div class="nsec"><div class="nslabel">Naming concepts considered</div><div class="nscont"><ul><li>Magic &amp; Transformation</li><li>Mythology &amp; Folklore</li><li>Sensory Alchemy</li><li>Minimalism &amp; Universality</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Words taken inspiration from</div><div class="nscont"><ul><li>Elfe (German): pixie, associated with sprinkling or spraying of magic.</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Why it works</div><div class="nscont"><ul><li>Evokes a rich sensory world instantly: liquid gold, shadowed forests, glass vials, signaling depth and craft.</li><li>Phonetically leans into elixir, tying it to transformation and the mythology of scent-making.</li><li>Captures the essence of fragrance itself: subtle, invisible, powerful, and omnipresent.</li><li>Compact and highly ownable. Four letters with a clean structure and strong recall.</li><li>Balances intrigue with restraint. Suggests magic while staying refined. Familiar across languages yet rare in the category.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- N4: ERLUME -->
+    <div class="nslide" data-i="3" style="background:var(--warm)">
+      <div class="nbg">Erlume</div>
+      <div class="ncard">
+        <div class="nleft">
+          <div class="nnum">04 / 08</div>
+          <div class="nword" style="color:var(--ink)">Erlume</div>
+          <div class="npron">Er-loom</div>
+          <div class="nrating"><span class="nrlabel">TQi Rating</span><div class="nrstars"><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div></div></div>
+          <div class="nnav"><button class="nbtn" onclick="showN(2)">&#8592; Elfe</button><button class="nbtn pri" onclick="showN(4)">Doheim &rarr;</button></div>
+        </div>
+        <div class="nright">
+          <div class="nsec"><div class="nslabel">Naming concepts considered</div><div class="nscont"><ul><li>Heritage &amp; Legacy</li><li>Craft &amp; Handmade Nature</li><li>Linguistic Referencing</li><li>Fourth Generation Story</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Words taken inspiration from</div><div class="nscont"><ul><li>Erbe (German): inheritance, what is passed down through generations.</li><li>Lume: light, from the Latin and Italian root. Universally understood.</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Why it works</div><div class="nscont"><ul><li>The German root "Erbe" quietly acknowledges the founder's half-German identity without announcing it.</li><li>The sound "loom" sitting inside Erlume connects to the act of weaving, crafting something by hand, formula by formula.</li><li>Lume directly mirrors the brand's warm amber palette. The glow of something that hasn't dimmed across generations.</li><li>Carries the fourth-generation inheritance story subtly.</li><li>Sounds like it has always existed as a word. The hardest thing to achieve in a coined name.</li><li>Both words together: the inherited glow. The light of a craft handed down across four generations, still burning.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- N5: DOHEIM -->
+    <div class="nslide" data-i="4" style="background:var(--cream)">
+      <div class="nbg">Doheim</div>
+      <div class="ncard">
+        <div class="nleft">
+          <div class="nnum">05 / 08</div>
+          <div class="nword" style="color:var(--ink)">Doheim</div>
+          <div class="npron">Doh-hyme</div>
+          <div class="nrating"><span class="nrlabel">TQi Rating</span><div class="nrstars"><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar"></div></div></div>
+          <div class="nnav"><button class="nbtn" onclick="showN(3)">&#8592; Erlume</button><button class="nbtn pri" onclick="showN(5)">Atvaara &rarr;</button></div>
+        </div>
+        <div class="nright">
+          <div class="nsec"><div class="nslabel">Naming concepts considered</div><div class="nscont"><ul><li>Founder Story, Background &amp; Dual Identity</li><li>Cultural Diversity</li><li>Linguistic Referencing</li><li>USP Forward</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Words taken inspiration from</div><div class="nscont"><ul><li>Do (Urdu / Hindi): two, both, the duality of something.</li><li>Heim (German): home, the place of belonging and origin.</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Why it works</div><div class="nscont"><ul><li>Built from the founder's two languages. Do from his Indian side, Heim from his German side. The word itself is an alloy of his identity.</li><li>Heim carries a deep sense of rootedness, mirroring the brand's philosophy of being rooted but boundary-less.</li><li>Positions the brand as a home and a house of origin, without using the word house.</li><li>Both words together: two homes, one person, one perfume house.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- N6: ATVAARA -->
+    <div class="nslide dark-slide" data-i="5" style="background:var(--ink)">
+      <div class="nbg">Atvaara</div>
+      <div class="ncard">
+        <div class="nleft">
+          <div class="nnum">06 / 08</div>
+          <div class="nword">Atvaara</div>
+          <div style="display:flex;gap:.6rem;margin-bottom:.4rem;flex-wrap:wrap">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(200,196,188,.5);letter-spacing:.04em">also:</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(200,196,188,.55);letter-spacing:.04em">Atvarah</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(200,196,188,.25)">·</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(200,196,188,.55);letter-spacing:.04em">Atvaraa</span>
+          </div>
+          <div class="npron">At-vara</div>
+          <div class="nrating"><span class="nrlabel">TQi Rating</span><div class="nrstars"><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar"></div></div></div>
+          <div class="nnav"><button class="nbtn" onclick="showN(4)">&#8592; Doheim</button><button class="nbtn pri" onclick="showN(6)">Aurvara &rarr;</button></div>
+        </div>
+        <div class="nright">
+          <div class="nsec"><div class="nslabel">Naming concepts considered</div><div class="nscont"><ul><li>Cultural Diversity</li><li>Founder Story, Background &amp; Ideology</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Words taken inspiration from</div><div class="nscont"><ul><li>Derived from Andreas Attarwala's initials and name.</li><li>Rooted in "Attar," the pure essence of fragrance.</li><li>Vara (Sanskrit): a gift, a moment, something of value.</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Why it works</div><div class="nscont"><ul><li>Atvaara: the swift essence of a gift. Rooted in fragrance, initials of its founder, and the promise of something rare and worthwhile.</li><li>Carries founder equity seamlessly. Evolves from Attarwala into a more distilled, brand-ready form while retaining lineage.</li><li>Anchored in "Attar," it directly signals purity, concentration, and traditional perfumery craft.</li><li>Vara introduces a layer around offering and significance, positioning the product as intentional, almost ceremonial.</li><li>Distinctive yet culturally grounded. Stands out in a sea of Westernized fragrance names while still being globally intuitive.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- N7: AURVARA -->
+    <div class="nslide" data-i="6" style="background:var(--warm)">
+      <div class="nbg">Aurvara</div>
+      <div class="ncard">
+        <div class="nleft">
+          <div class="nnum">07 / 08</div>
+          <div class="nword" style="color:var(--ink)">Aurvara</div>
+          <div class="npron">Aur-vara</div>
+          <div class="nrating"><span class="nrlabel">TQi Rating</span><div class="nrstars"><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar"></div></div></div>
+          <div class="nnav"><button class="nbtn" onclick="showN(5)">&#8592; Atvaara</button><button class="nbtn pri" onclick="showN(7)">Atzik &rarr;</button></div>
+        </div>
+        <div class="nright">
+          <div class="nsec"><div class="nslabel">Naming concepts considered</div><div class="nscont"><ul><li>Cultural Diversity</li><li>Conceptual Depth</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Words taken inspiration from</div><div class="nscont"><ul><li>Aurva (Sanskrit): inner fire, a deep unseen energy.</li><li>Vara (Sanskrit): the chosen one, something precious, a gift.</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Why it works</div><div class="nscont"><ul><li>"Aur" subtly echoes "aura," tying the word to invisible presence. Intuitively connected to fragrance without being literal.</li><li>The idea of inner fire adds depth, positioning scent as something that comes from within, something emotional and instinctive.</li><li>Vara introduces intention. Not just any essence but something selected, rare, and valuable.</li><li>Balances intensity and softness. Fire and gift. The name feels both strong and intimate.</li><li>Has a fluid, timeless phonetic quality that fits both heritage and modern luxury.</li><li>Aurvara together: the chosen essence born from within. A fragrance that feels like an extension of one's unseen energy.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- N8: ATZIK -->
+    <div class="nslide" data-i="7" style="background:var(--cream)">
+      <div class="nbg">Atzik</div>
+      <div class="ncard">
+        <div class="nleft">
+          <div class="nnum">08 / 08</div>
+          <div class="nword" style="color:var(--ink)">Atzik</div>
+          <div class="npron">At-zik</div>
+          <div class="nrating"><span class="nrlabel">TQi Rating</span><div class="nrstars"><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar on"></div><div class="nrstar"></div><div class="nrstar"></div></div></div>
+          <div class="nnav"><button class="nbtn" onclick="showN(6)">&#8592; Aurvara</button><button class="nbtn pri" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})">View others &rarr;</button></div>
+        </div>
+        <div class="nright">
+          <div class="nsec"><div class="nslabel">Naming concepts considered</div><div class="nscont"><ul><li>Memory &amp; Reflection</li><li>Spirituality &amp; Introspection</li><li>Linguistic Fusion</li><li>Emotion as a Trigger</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Words taken inspiration from</div><div class="nscont"><ul><li>Prati (Sanskrit/Hindi root): towards, in relation to, directed at.</li><li>Zikr (Arabic): remembrance, repetition, mindful recalling. Often spiritual, rhythmic, intimate.</li></ul></div></div>
+          <div class="nsec"><div class="nslabel">Why it works</div><div class="nscont"><ul><li>Short, sharp, almost percussive. It hits quickly, like memory itself.</li><li>Carries depth disproportionate to its size. Beneath five letters sits a layered, cross-cultural idea.</li><li>Perfectly aligned with how fragrance behaves. Scent doesn't inform, it returns you to something.</li><li>Feels modern and minimal on the surface, but deeply philosophical underneath. A rare balance.</li><li>Ownable, distinctive and brandable across markets. No linguistic baggage, only constructed meaning.</li><li>Both words together: reflective remembrance. A return triggered by sensation.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- names-wrap -->
+
+  <div class="nprogress"><div class="nprogressbar" id="npbar" style="width:0%"></div></div>
+  <div class="ncount" id="ncnt" style="display:none"></div>
+</section>
+
+<!-- ═══ S5: REJECTED ══════════════════════════════════════════════════════════ -->
+<section class="section" id="s5">
+  <div class="section-inner">
+    <div class="sec-eyebrow reveal" style="color:var(--amber)">Also Explored</div>
+    <h2 class="sec-title reveal d1" style="color:var(--cream)">Names considered<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300">and set aside</em></h2>
+    <div style="overflow-x:auto" class="reveal d2">
+    <table class="rtable">
+      <thead>
+        <tr>
+          <th>#</th><th>Name</th><th>Pronunciation</th><th>Concepts considered</th><th>Inspiration</th><th>Why explored</th><th>Rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--faint)">01</td><td>Viergeist</td><td style="font-style:italic;color:var(--faint)">Feer-guyst</td>
+          <td>Heritage &amp; Lineage, Craft, Linguistic Referencing, Legacy as Living Energy</td>
+          <td>Vier (German: four) + Geist (German: spirit, soul, essence)</td>
+          <td>The spirit of four generations. Lineage and inherited instinct, refined over time.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">02</td><td>Zeitgeist</td><td style="font-style:italic;color:var(--faint)">Tsyte-guyst</td>
+          <td>Time &amp; Cultural Relevance, Transient Beauty, Modernity vs Tradition</td>
+          <td>Zeit (German: time) + Geist (spirit, essence)</td>
+          <td>The spirit of the times. Scent is timeless, but taste is always evolving. The name sits at that intersection.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">03</td><td>Ziven</td><td style="font-style:italic;color:var(--faint)">Ziv-en</td>
+          <td>Radiance &amp; Inner Light, Heritage &amp; Legacy, Cross-cultural Universality</td>
+          <td>Ziv (Hebrew: radiance, brilliance) + European "-en" suffix</td>
+          <td>A quiet radiance. Light that doesn't announce itself but fills a room, the way a great attar does.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">04</td><td>Wujaur</td><td style="font-style:italic;color:var(--faint)">Woo-jawr</td>
+          <td>Brand Philosophy, Invisible Presence, Sensory &amp; Emotional Experience</td>
+          <td>Wujood (Urdu/Arabic: existence, presence, Sufi philosophical concept) + Aura</td>
+          <td>The aura of pure presence. Felt before it is seen and lingering long after it is gone.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">05</td><td>Schtrazen</td><td style="font-style:italic;color:var(--faint)">Shtraa-zen</td>
+          <td>Cultural Diversity, Founder Story &amp; Ideology, Linguistic &amp; Homonymy Referencing</td>
+          <td>Strassen (German: streets) + Zen (calm, meditative stillness)</td>
+          <td>Stillness within movement. Calm found in chaos. Two cultures meeting at an intersection.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">06</td><td>Vorme</td><td style="font-style:italic;color:var(--faint)">War-may</td>
+          <td>Cultural Diversity, Linguistic Referencing, Sensory &amp; Emotional Experience</td>
+          <td>Vor (German: before) + Memoire (French: memory)</td>
+          <td>Pre-Memory. The visceral feeling when you smell something and know it means something, before your mind finds the moment.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">07</td><td>Scentor / SNTR</td><td style="font-style:italic;color:var(--faint)">Sent-aur</td>
+          <td>Origin &amp; Authorship, Craft &amp; Intangible Essence, Linguistic Compression</td>
+          <td>Scent + Creator. SNTR as a monogram-style compression.</td>
+          <td>Positions the brand as the originator. Feels like authorship, not distribution.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">08</td><td>Qualia</td><td style="font-style:italic;color:var(--faint)">Qua-liya</td>
+          <td>Heritage &amp; Lineage, Founder-led, Linguistic Referencing</td>
+          <td>"Qua" encodes the fourth-generation legacy. Philosophy of subjective experience.</td>
+          <td>Short, elevated, globally adaptable. Balances abstract depth with sensory relevance.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">09</td><td>Andere</td><td style="font-style:italic;color:var(--faint)">Andier</td>
+          <td>Cultural Diversity, Founder Story &amp; Ideology, USP Forward</td>
+          <td>Andere (German: other, different, the alternative). Andreas subtly embedded.</td>
+          <td>He is the other Attarwala. The German Attarwala. Indicates he is different, and so are his formulations.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+        <tr>
+          <td style="color:var(--faint)">10</td><td>Lehr</td><td style="font-style:italic;color:var(--faint)">L-air</td>
+          <td>Cultural Diversity, Luxury Appeal, Generational Knowledge, Brand Purpose</td>
+          <td>Lehre (Hindi/Urdu: ripples, waves) + Lehre (German: teaching, discipline) + Phonetic: layer</td>
+          <td>Ripples implies revolution. Layer gives a nod to perfumery structure. Generational knowledge passed and refined.</td>
+          <td><div class="rstar-row"><div class="rstar on"></div><div class="rstar on"></div><div class="rstar"></div><div class="rstar"></div><div class="rstar"></div></div></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">The Quirky i &middot; Quirkora Design Solutions LLP</div>
+  <div class="fmeta">Confidential &middot; TQi &middot; Apr 2026</div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+// ── NAV DOTS ──────────────────────────────────────────────────────────────────
+const sections = ['s1','s1b','s2','s3','s4','s5'];
+const sLabels  = ['Intro','Brief','Progress','Competitors','Names','Rejected'];
+const dotsEl = document.getElementById('navDots');
+sections.forEach((id,i) => {
+  const b = document.createElement('button');
+  b.className = 'nav-dot';
+  b.title = sLabels[i];
+  b.addEventListener('click', () => document.getElementById(id).scrollIntoView({behavior:'smooth'}));
+  dotsEl.appendChild(b);
+});
+
+function updateDots(){
+  const dots = dotsEl.querySelectorAll('.nav-dot');
+  let active = 0;
+  sections.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= window.innerHeight * 0.55) active = i;
+  });
+  dots.forEach((d,i) => d.classList.toggle('active', i === active));
+}
+window.addEventListener('scroll', updateDots, {passive:true});
+updateDots();
+
+// ── GSAP REVEAL ───────────────────────────────────────────────────────────────
+document.querySelectorAll('.reveal').forEach(el => {
+  const delay = parseFloat(getComputedStyle(el).getPropertyValue('--di')) || 0;
+  gsap.fromTo(el,
+    {opacity:0, y:36},
+    {opacity:1, y:0, duration:1, delay, ease:'power3.out',
+     scrollTrigger:{trigger:el, start:'top 88%', once:true}}
+  );
+});
+
+// ── NAME SLIDES ───────────────────────────────────────────────────────────────
+const slides  = document.querySelectorAll('.nslide[data-i]');
+const introSl = document.getElementById('nintro');
+const wrap    = document.getElementById('nwrap');
+const bar     = document.getElementById('npbar');
+const cnt     = document.getElementById('ncnt');
+let cur = -1;
+
+function activateSlide(el){
+  el.style.position='relative';
+  el.classList.add('active');
+  const inner = el.querySelector('.ncard, div[style*="max-width"]');
+  if(inner){
+    gsap.fromTo(inner,
+      {opacity:0, y:28, scale:.985},
+      {opacity:1, y:0, scale:1, duration:.7, ease:'power3.out'}
+    );
+  }
+  const nbg = el.querySelector('.nbg');
+  if(nbg){
+    gsap.fromTo(nbg,{opacity:0,scale:.96},{opacity:1,scale:1,duration:1.1,ease:'power2.out'});
+  }
+}
+
+function deactivateSlide(el, cb){
+  const inner = el.querySelector('.ncard, div[style*="max-width"]');
+  if(inner){
+    gsap.to(inner,{opacity:0,y:-18,duration:.35,ease:'power2.in',onComplete:() => {
+      el.classList.remove('active');
+      el.style.position='absolute';
+      if(cb) cb();
+    }});
+  } else {
+    el.classList.remove('active');
+    el.style.position='absolute';
+    if(cb) cb();
+  }
+}
+
+function showIntro(){
+  const prev = document.querySelector('.nslide.active');
+  const doShow = () => {
+    cur = -1;
+    activateSlide(introSl);
+    bar.style.width='0%'; cnt.style.display='none';
+    wrap.style.minHeight='100vh';
+    setTimeout(() => document.getElementById('s4').scrollIntoView({behavior:'smooth'}), 40);
+  };
+  if(prev && prev !== introSl){ deactivateSlide(prev, doShow); }
+  else { doShow(); }
+}
+
+function showN(idx){
+  const prev = document.querySelector('.nslide.active');
+  const doShow = () => {
+    cur = idx;
+    introSl.classList.remove('active'); introSl.style.position='absolute';
+    slides.forEach((s,i) => {
+      if(i===idx){ activateSlide(s); }
+      else { s.classList.remove('active'); s.style.position='absolute'; }
+    });
+    gsap.to('#npbar',{width:((idx+1)/slides.length*100)+'%',duration:.5,ease:'power2.out'});
+    cnt.style.display='block';
+    cnt.textContent = (idx+1)+' / '+slides.length;
+    wrap.style.minHeight='100vh';
+    setTimeout(() => document.getElementById('s4').scrollIntoView({behavior:'smooth'}), 40);
+  };
+  if(prev && !prev.isSameNode(slides[idx] || null)){ deactivateSlide(prev, doShow); }
+  else { doShow(); }
+}
+
+document.addEventListener('keydown', e => {
+  const r = document.getElementById('s4').getBoundingClientRect();
+  if(r.top > 120 || r.bottom < -100) return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){
+    if(cur < slides.length-1) showN(cur+1);
+  } else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){
+    if(cur > 0) showN(cur-1);
+    else if(cur===0) showIntro();
+  }
+});
+
+// ── CURTAIN ───────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  const c = document.getElementById('curtain');
+  gsap.to(c, {scaleY:0, duration:.9, ease:'power4.inOut', transformOrigin:'top',
+    onComplete:() => { c.style.display='none'; }});
+});
+</script>
+</body>
+</html>
